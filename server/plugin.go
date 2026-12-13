@@ -60,6 +60,34 @@ func (p *Plugin) OnActivate() error {
 
 func userKey(userID string) string { return "u_" + userID }
 
+const secretKVKey = "enc_secret"
+
+// secret returns the key that encrypts saved personal keys: the EncryptionKey setting when the System Console has
+// generated one, otherwise a random key the plugin makes once and keeps in its key-value store.
+func (p *Plugin) secret() (string, error) {
+	if k := p.getConfiguration().EncryptionKey; k != "" {
+		return k, nil
+	}
+	var stored string
+	if err := p.client.KV.Get(secretKVKey, &stored); err != nil {
+		return "", err
+	}
+	if stored != "" {
+		return stored, nil
+	}
+	fresh := model.NewId() + model.NewId()
+	// only the first writer wins, so every node ends up with the same key
+	if ok, err := p.client.KV.Set(secretKVKey, fresh, pluginapi.SetAtomic(nil)); err != nil {
+		return "", err
+	} else if ok {
+		return fresh, nil
+	}
+	if err := p.client.KV.Get(secretKVKey, &stored); err != nil {
+		return "", err
+	}
+	return stored, nil
+}
+
 func (p *Plugin) loadUser(userID string) (supabird.UserConfig, error) {
 	var cfg supabird.UserConfig
 	var raw []byte
@@ -69,7 +97,11 @@ func (p *Plugin) loadUser(userID string) (supabird.UserConfig, error) {
 	if len(raw) == 0 {
 		return cfg, nil
 	}
-	plain, err := supabird.Decrypt(p.getConfiguration().EncryptionKey, raw)
+	secret, err := p.secret()
+	if err != nil {
+		return cfg, err
+	}
+	plain, err := supabird.Decrypt(secret, raw)
 	if err != nil {
 		// the encryption key was regenerated: the saved settings are unreadable, start again
 		return supabird.UserConfig{}, nil
@@ -83,7 +115,11 @@ func (p *Plugin) saveUser(userID string, cfg supabird.UserConfig) error {
 	if err != nil {
 		return err
 	}
-	sealed, err := supabird.Encrypt(p.getConfiguration().EncryptionKey, plain)
+	secret, err := p.secret()
+	if err != nil {
+		return err
+	}
+	sealed, err := supabird.Encrypt(secret, plain)
 	if err != nil {
 		return err
 	}

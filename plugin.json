@@ -38,9 +38,9 @@
             },
             {
                 "key": "EncryptionKey",
-                "display_name": "Encryption key for saved personal keys:",
+                "display_name": "Encryption key for saved personal keys (optional):",
                 "type": "generated",
-                "help_text": "Used to encrypt the personal SupaBird keys people save with /supabird connect. Regenerating it makes everyone connect again.",
+                "help_text": "Used to encrypt the personal SupaBird keys people save with /supabird connect. When it is empty the plugin makes its own key. Regenerating it makes everyone connect again.",
                 "regenerate_help_text": "Regenerating removes access to all saved personal keys; people run /supabird connect again.",
                 "placeholder": "",
                 "default": null,

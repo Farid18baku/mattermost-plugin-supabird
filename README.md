@@ -48,11 +48,11 @@ The plugin talks only to SupaBird's API at **api.supabird.io**, and only when so
 - Privacy policy: <https://supabird.io/privacy>
 - Terms: <https://supabird.io/terms>
 
-**Where keys are stored:** personal keys are saved in the plugin's key-value store, encrypted with AES-GCM using a key the plugin generates (the *Encryption key* setting; regenerating it makes everyone run `/supabird connect` again). The workspace key is a secret plugin setting. Revoke a key at any time in SupaBird under Profile, then *API & apps*. Mattermost may keep a typed slash command in its own logs, so treat a key typed in `/supabird connect <key>` as exposed to your server's administrators and revoke it if that matters to you.
+**Where keys are stored:** personal keys are saved in the plugin's key-value store, encrypted with AES-GCM using the *Encryption key* setting, or, when that is empty, a random key the plugin makes once and keeps next to them in the same store (this keeps the keys out of casual reading, not out of reach of someone with full database access; regenerating the setting makes everyone run `/supabird connect` again). The workspace key is a secret plugin setting. Revoke a key at any time in SupaBird under Profile, then *API & apps*. Mattermost may keep a typed slash command in its own logs, so treat a key typed in `/supabird connect <key>` as exposed to your server's administrators and revoke it if that matters to you.
 
 ## Status
 
-The command code has unit tests (`make test`, with a fake SupaBird server) and passes `make check-style` (golangci-lint). Its requests were checked live against the real SupaBird API (schedule a week out, list, unschedule). **The plugin has not been run inside a real Mattermost server yet:** no Mattermost server was available when 1.0.0 was made. Please report problems as [issues](https://github.com/Farid18baku/mattermost-plugin-supabird/issues) on this repository or to farid@supabird.io.
+The command code has unit tests (`make test`, with a fake SupaBird server) and passes `make check-style` (golangci-lint). Its requests were checked live against the real SupaBird API (schedule a week out, list, unschedule). The plugin was installed in a real Mattermost server (12.1.1 with PostgreSQL, in containers) and every `/supabird` subcommand was run through the slash-command API with a real SupaBird key (output in `server-test/e2e-output.txt`). That run found a bug in 1.0.0 (personal keys could not be saved until an admin had saved the plugin settings); 1.0.1 fixes it. It was not tried on other Mattermost versions or through the web or mobile apps. Please report problems as [issues](https://github.com/Farid18baku/mattermost-plugin-supabird/issues) on this repository or to farid@supabird.io.
 
 ## Development
 
