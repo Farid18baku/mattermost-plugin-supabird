@@ -52,7 +52,7 @@ The plugin talks only to SupaBird's API at **api.supabird.io**, and only when so
 
 ## Status
 
-The command code has unit tests (`make test`, with a fake SupaBird server) and passes `make check-style` (golangci-lint). Its requests were checked live against the real SupaBird API (schedule a week out, list, unschedule). The plugin was installed in a real Mattermost server (12.1.1 with PostgreSQL, in containers) and every `/supabird` subcommand was run through the slash-command API with a real SupaBird key (output in `server-test/e2e-output.txt`). That run found a bug in 1.0.0 (personal keys could not be saved until an admin had saved the plugin settings); 1.0.1 fixes it. It was not tried on other Mattermost versions or through the web or mobile apps. Please report problems as [issues](https://github.com/Farid18baku/mattermost-plugin-supabird/issues) on this repository or to farid@supabird.io.
+The command code has unit tests (`make test`, with a fake SupaBird server) and passes `make check-style` (golangci-lint). Its requests were checked live against the real SupaBird API (schedule a week out, list, unschedule). The plugin was installed in a real Mattermost server (12.1.1 with PostgreSQL, in containers) and every `/supabird` subcommand was run through the slash-command API with a real SupaBird key (the author keeps the transcript). That run found a bug in 1.0.0 (personal keys could not be saved until an admin had saved the plugin settings); 1.0.1 fixes it. It was not tried on other Mattermost versions or through the web or mobile apps. Please report problems as [issues](https://github.com/Farid18baku/mattermost-plugin-supabird/issues) on this repository or to farid@supabird.io.
 
 ## Development
 
