@@ -1,0 +1,51 @@
+{
+    "id": "com.supabird.mattermost-plugin",
+    "name": "SupaBird",
+    "description": "Schedule social media posts, list and cancel them, and get post ideas from SupaBird with the /supabird slash command.",
+    "homepage_url": "https://github.com/Farid18baku/mattermost-plugin-supabird",
+    "support_url": "https://github.com/Farid18baku/mattermost-plugin-supabird/issues",
+    "icon_path": "assets/icon.png",
+    "min_server_version": "11.7.0",
+    "server": {
+        "executables": {
+            "linux-amd64": "server/dist/plugin-linux-amd64",
+            "linux-arm64": "server/dist/plugin-linux-arm64",
+            "darwin-amd64": "server/dist/plugin-darwin-amd64",
+            "darwin-arm64": "server/dist/plugin-darwin-arm64",
+            "windows-amd64": "server/dist/plugin-windows-amd64.exe"
+        }
+    },
+    "settings_schema": {
+        "header": "SupaBird needs a SupaBird account with a trial or plan. Each person can connect their own key with `/supabird connect <key>`; the workspace key below is optional and shared by everyone who has not connected their own.",
+        "footer": "Keys are made in SupaBird: Profile, then API & apps.",
+        "settings": [
+            {
+                "key": "WorkspaceAPIKey",
+                "display_name": "Workspace SupaBird API key (optional):",
+                "type": "text",
+                "help_text": "A key that starts with sb_live_. Everyone without their own key posts to this one SupaBird account.",
+                "placeholder": "sb_live_...",
+                "default": "",
+                "secret": true
+            },
+            {
+                "key": "WorkspaceSocialSet",
+                "display_name": "Workspace social set (optional):",
+                "type": "text",
+                "help_text": "Name or id of the SupaBird social set to use when the account has several. `/supabird sets` lists them.",
+                "placeholder": "",
+                "default": ""
+            },
+            {
+                "key": "EncryptionKey",
+                "display_name": "Encryption key for saved personal keys:",
+                "type": "generated",
+                "help_text": "Used to encrypt the personal SupaBird keys people save with /supabird connect. Regenerating it makes everyone connect again.",
+                "regenerate_help_text": "Regenerating removes access to all saved personal keys; people run /supabird connect again.",
+                "placeholder": "",
+                "default": null,
+                "secret": true
+            }
+        ]
+    }
+}
